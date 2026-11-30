@@ -29,6 +29,8 @@ jobs:
             --exclude '^https://cdn\.(jsdelivr\.net|simpleicons\.org)/'
             --exclude '^https://fonts\.(googleapis|gstatic)\.com/'
             --exclude '^https://www\.linkedin\.com/'
+            --exclude '^https://unsplash\.com/'
+            --exclude '^https://doi\.org/'
             '*.md'
             'docs/*.md'
             'index.html'
