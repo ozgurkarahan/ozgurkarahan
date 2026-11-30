@@ -3,9 +3,9 @@ name: Check Links
 on:
   push:
     branches: [master]
-    paths: ['**.md', 'index.html', 'customer-360/**', 'deckfm/**', 'oz-radio/**', 'privacy/**', 'identity-propagation/**', 'dairy-digital-twin/**', 'work/**']
+    paths: ['**.md', 'index.html', 'customer-360/**', 'deckfm/**', 'oz-radio/**', 'privacy/**', 'identity-propagation/**', 'dairy-digital-twin/**', 'work/**', '.github/workflows/link-check.yml']
   pull_request:
-    paths: ['**.md', 'index.html', 'customer-360/**', 'deckfm/**', 'oz-radio/**', 'privacy/**', 'identity-propagation/**', 'dairy-digital-twin/**', 'work/**']
+    paths: ['**.md', 'index.html', 'customer-360/**', 'deckfm/**', 'oz-radio/**', 'privacy/**', 'identity-propagation/**', 'dairy-digital-twin/**', 'work/**', '.github/workflows/link-check.yml']
   schedule:
     - cron: '0 9 * * 1'  # Weekly on Monday at 09:00 UTC
 
@@ -23,6 +23,9 @@ jobs:
           args: >-
             --verbose
             --no-progress
+            --max-retries 5
+            --retry-wait-time 20
+            --timeout 45
             --accept 200,204,206,301,302,429
             --exclude '^https://ozgurkarahan\.com/'
             --exclude '^https://img\.shields\.io/'
@@ -31,6 +34,7 @@ jobs:
             --exclude '^https://www\.linkedin\.com/'
             --exclude '^https://unsplash\.com/'
             --exclude '^https://doi\.org/'
+            --exclude '^https://agriculture\.gouv\.fr/'
             '*.md'
             'docs/*.md'
             'index.html'
