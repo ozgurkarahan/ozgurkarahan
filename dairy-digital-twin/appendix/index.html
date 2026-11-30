@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Technical appendix: Dairy Digital Twin · Ozgur Karahan</title>
+  <meta name="description" content="Method, full results, the worked example, the count of alert records, the target architecture and the limits behind the article Dairy Digital Twin: better records, not better models.">
+  <meta name="theme-color" content="#f8f8fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0f19" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://ozgurkarahan.com/dairy-digital-twin/appendix/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ozgurkarahan.com/dairy-digital-twin/appendix/">
+  <meta property="og:title" content="Technical appendix">
+  <meta property="og:description" content="Method, full results, the worked example, the count of alert records, the target architecture and the limits behind the article Dairy Digital Twin: better records, not better models.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232f2a6b'/><rect x='22' y='70' width='56' height='8' rx='3' fill='%23ecb259'/><text x='50' y='58' text-anchor='middle' font-family='Arial,sans-serif' font-size='40' font-weight='700' fill='%23f2f3f9'>OK</text></svg>">
+  <link rel="preload" href="../../docs/assets/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../docs/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../docs/assets/site.css?v=2026-11-17">
+  <script src="../../docs/assets/telemetry.js" defer></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "Technical appendix",
+      "description": "Method, full results, the worked example, the count of alert records, the target architecture and the limits behind the article Dairy Digital Twin: better records, not better models.",
+      "url": "https://ozgurkarahan.com/dairy-digital-twin/appendix/",
+      "mainEntityOfPage": "https://ozgurkarahan.com/dairy-digital-twin/appendix/",
+      "datePublished": "2026-11-30",
+      "dateModified": "2026-11-30",
+      "inLanguage": "en",
+      "about": ["Food recall", "Traceability", "Digital twin", "AI agents", "Listeria", "Microsoft Fabric"],
+      "author": {
+        "@type": "Person",
+        "name": "Ozgur Karahan",
+        "url": "https://ozgurkarahan.com/",
+        "sameAs": ["https://github.com/ozgurkarahan", "https://www.linkedin.com/in/karahanozgur/"]
+      }
+    }
+  </script>
+  <style>
+    [hidden] { display: none !important; }
+    ul, ol { margin: 0; }
+    li { max-width: var(--measure); text-wrap: pretty; }
+
+    .article { padding-block: 2.25rem 4.5rem; }
+    .byline { display: flex; align-items: center; gap: 0.75rem; margin-top: 1.25rem; color: var(--muted); font-size: 0.9rem; line-height: 1.4; }
+    .byline img { flex: none; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); object-fit: cover; }
+    .byline-name { color: var(--ink); font-weight: 700; }
+    .eyebrow { color: var(--brand); font-size: 0.9rem; font-weight: 700; }
+    .article h1 { max-width: 20ch; margin-top: 0.75rem; font-size: clamp(1.9rem, 1.2rem + 3.4vw, 4rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.035em; text-wrap: balance; }
+    .subtitle { max-width: 32ch; margin-top: 0.6rem; color: var(--brand); font-family: var(--display); font-size: clamp(1.15rem, 0.9rem + 1.3vw, 1.9rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; text-wrap: balance; }
+    .lede { margin-top: 1.5rem; font-size: 1.2rem; line-height: 1.5; }
+    .scope-note { margin-top: 0.75rem; color: var(--muted); font-size: 0.9rem; }
+    .article section { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+    .article h2 { max-width: 28ch; font-size: clamp(1.25rem, 1.75vw, 1.55rem); font-weight: 700; line-height: 1.25; letter-spacing: -0.025em; }
+    .article h3 { max-width: var(--measure); margin-top: 1.75rem; font-family: inherit; font-size: 1rem; font-weight: 700; line-height: 1.4; letter-spacing: 0; }
+    .article section > * + * { margin-top: 1rem; }
+    .article ul, .article ol { padding-left: 1.2rem; }
+    .article li + li { margin-top: 0.6rem; }
+    .muted { color: var(--muted); }
+    .cite { font-family: var(--mono); font-size: 0.78em; text-decoration: none; vertical-align: 0.25em; color: var(--muted); }
+    .cite:hover { color: var(--ink); text-decoration: underline; }
+
+    .compare { width: 100%; max-width: 58rem; border-collapse: collapse; }
+    .table-scroll { overflow-x: auto; }
+    .compare th, .compare td { padding: 0.75rem 1rem 0.75rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .compare thead th { font-size: 0.9rem; color: var(--muted); font-weight: 700; }
+    .compare tbody th { font-weight: 700; }
+    .compare td:last-child, .compare th:last-child { padding-right: 0; }
+
+    figure { max-width: 58rem; margin-inline: 0; }
+    .hero { margin-top: 2rem; }
+    .hero img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+    .diagram { border: 1px solid var(--line); border-radius: 12px; background: var(--canvas); overflow-x: auto; }
+    .diagram svg { display: block; width: 100%; min-width: 44rem; height: auto; }
+    figcaption { margin-top: 0.6rem; color: var(--muted); font-size: 0.9rem; }
+    .screen img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+    /* a tall, narrow screen: the picture on the left, its text beside it; stacked on a phone */
+    .screen.tall { display: grid; grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); gap: 1.75rem; align-items: center; }
+    .screen.tall figcaption { margin-top: 0; color: var(--ink); font-size: 1rem; line-height: 1.6; }
+    @media (max-width: 720px) {
+      .screen.tall { grid-template-columns: 1fr; gap: 0.6rem; max-width: 26rem; }
+      .screen.tall figcaption { color: var(--muted); font-size: 0.9rem; }
+    }
+    .screen figcaption { max-width: var(--measure); }
+    .film-slot { display: grid; justify-items: start; gap: 0.35rem; padding: 2rem 1.5rem; border: 1px dashed var(--brand-mid); border-radius: 12px; background: var(--brand-soft); }
+    .film-slot span { color: var(--muted); font-size: 0.9rem; max-width: 46ch; }
+    .film-mark { color: var(--brand) !important; font-size: 1.4rem !important; }
+
+    .refs { max-width: 58rem; font-size: 0.9rem; }
+    .refs li { max-width: none; overflow-wrap: anywhere; }
+    .refs li:target { background: var(--accent-soft); }
+
+    .article-next { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+    .continue { display: grid; justify-items: start; gap: 0.75rem; }
+    .continue-next { display: inline-grid; gap: 0.4rem; min-height: 44px; text-decoration: none; }
+    .continue-title { font-family: var(--display); font-size: clamp(1.75rem, 2.6vw, 2.25rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; text-wrap: balance; }
+    .continue-next:hover .continue-title { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.14em; }
+    .continue-block { color: var(--brand); font-family: var(--mono); font-size: 0.8rem; font-weight: 500; line-height: 1.5; letter-spacing: 0.1em; text-transform: uppercase; }
+    .continue-back { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 44px; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .continue-back:hover { color: var(--ink); }
+
+    @media (max-width: 720px) {
+      .article { padding-block: 1.6rem 3rem; }
+    }
+    .layer-kicker { display: inline-flex; min-height: 44px; margin-bottom: 0.4rem; text-decoration: none; }
+    .layer-kicker:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead shell">
+    <a class="brand" href="https://ozgurkarahan.com/">
+      <picture class="brand-portrait">
+        <source srcset="../../docs/assets/portrait.webp" type="image/webp">
+        <img src="../../docs/assets/portrait.jpg" width="296" height="296" decoding="async" alt="">
+      </picture>
+      <span class="brand-text">
+        Ozgur Karahan
+        <span>AI Solution Engineer at Microsoft</span>
+      </span>
+    </a>
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <a href="https://ozgurkarahan.com/#voice">Work</a>
+      <a href="https://ozgurkarahan.com/agentic-platform/">Deck<span class="visually-hidden"> (The Agentic Platform)</span></a>
+      <a href="https://ozgurkarahan.com/#about">About</a>
+      <a class="contact-link" href="#contact">Contact<span aria-hidden="true">&nbsp;↓</span></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article class="article shell" aria-labelledby="article-title">
+    <a class="layer-kicker" href="https://ozgurkarahan.com/#context"><span class="layer-marker" data-layer="3" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>03 · Context<span class="visually-hidden">, what an agent can read before it answers</span></a>
+    <p class="eyebrow"><a href="../">Dairy Digital Twin</a></p>
+    <h1 id="article-title">Technical appendix.</h1>
+    <p class="byline"><time datetime="2026-11-30">30 November 2026</time></p>
+    <p class="lede">This appendix gives the method behind the numbers of the article, the full results, the target architecture, and the limits. Every figure about the dairy is synthetic: the plant, its histories, the contamination and the laboratory results are produced by programs I wrote. None is a rate from a real plant.</p>
+
+    <section id="appendix-a-the-model-dairy" aria-labelledby="appendix-a-the-model-dairy-title">
+      <h2 id="appendix-a-the-model-dairy-title">A. The model dairy</h2>
+<p>One plant on the real map of Denmark, with a published history of 103 packing days.</p>
+<div class="table-scroll"><table class="compare">
+<thead><tr>
+<th scope="col">Item</th>
+<th scope="col">Count</th>
+</tr></thead><tbody>
+<tr><th scope="row">Farms</th><td>66</td></tr>
+<tr><th scope="row">Tanker rounds recorded</th><td>2,336</td></tr>
+<tr><th scope="row">Silo lots</th><td>438</td></tr>
+<tr><th scope="row">Make-lots (vats)</th><td>3,480</td></tr>
+<tr><th scope="row">Pack lots</th><td>1,030</td></tr>
+<tr><th scope="row">Packs made</th><td>27,130,140</td></tr>
+<tr><th scope="row">Pallets</th><td>24,311</td></tr>
+<tr><th scope="row">Truck trips</th><td>1,113</td></tr>
+<tr><th scope="row">Customers</th><td>9: four retailer distribution centres, two wholesalers, two food manufacturers, one importer</td></tr>
+</tbody></table></div>
+<p>The plant has four slicing lines and one grating line. The trimmings of two of the slicing lines feed the grater. Each machine has a daily clean and a weekly deep clean, with the machine taken apart.</p>
+<p><strong>The lot followed in section 1.</strong> 32,760 packs. Milk collected on one night from 12 farms by 7 tanker rounds (521.9 km in all), one silo lot, three make-lots the next day, sliced 43 days after the first pickup, 30 pallets, four trucks the next morning to a retailer's distribution centre (50 km), a wholesaler (206 km), a food manufacturer (95 km) and an importer (no distance recorded). Identifiers, times, litres, packs and pallets are records of the history. Every distance is the model's: a route on the public road map for each round's usual order of stops, not a measured trip.</p>
+    </section>
+
+    <section id="appendix-b-the-rule" aria-labelledby="appendix-b-the-rule-title">
+      <h2 id="appendix-b-the-rule-title">B. The rule</h2>
+<p>The rule reads the records and gives every lot one of four states, with a reason: affected, uncertain, suspect, or outside the scope.</p>
+<ul>
+<li><strong>A product-contact swab is positive.</strong> The window opens at the end of the last verified deep clean of that machine and runs until the line is stopped; at the alarm, it ends at the alarm. Every lot whose run on the machine started in the window is <em>affected</em>.</li>
+<li><strong>A deep clean is verified</strong> when it is complete and signed, its pre-start checks passed, and the three swabs taken during the first run after it came back negative. A daily clean never counts. If any item is missing, the window runs back to the verified clean before it.</li>
+<li><strong>Offcuts carry the problem.</strong> A lot grated from the offcuts of an affected lot is affected. Where the offcut sheet is missing, the lots that could have received the offcuts are <em>uncertain</em>.</li>
+<li><strong>A finished pack is positive.</strong> The named lot is affected. The lots tied to it by machine, by make-lot or by an offcut sheet are <em>suspect</em>: held at once in the dairy's own stock, until a follow-up swab of the machine says more.</li>
+<li><strong>The scope never shrinks by itself.</strong> Where a later result would narrow it, the rule proposes the narrowing and a person decides.</li>
+</ul>
+<p>The written procedure puts affected, uncertain and suspect lots under the quality manager's signature. In the measurements below, "the list" means the affected and uncertain lots; suspect lots are counted apart: they are held and under the signature, but the rule calls them affected only after a follow-up swab.</p>
+    </section>
+
+    <section id="appendix-c-how-a-mock-recall-works" aria-labelledby="appendix-c-how-a-mock-recall-works-title">
+      <h2 id="appendix-c-how-a-mock-recall-works-title">C. How a mock recall works</h2>
+<ol>
+<li>The plant program builds a normal history of 103 days.</li>
+<li>A separate contamination program, which shares no code with the rule, hides a cause on one of the five machines. It decides which lots were truly contaminated and which of the routine samples already in the history would have come back positive. It writes this truth to a file the twin never opens.</li>
+<li>The twin receives only the laboratory's e-mails, each at its own time. The rule sets its list.</li>
+<li>The list is compared with the truth.</li>
+</ol>
+<p>Nobody acts in a mock recall: no person stops the line or takes the follow-up swab the rule proposes.</p>
+<p><strong>Assumptions of the contamination program.</strong> All are mine; none is measured.</p>
+<div class="table-scroll"><table class="compare">
+<thead><tr>
+<th scope="col">What</th>
+<th scope="col">Value</th>
+</tr></thead><tbody>
+<tr><th scope="row">Where the cause sits</th><td>On one product-contact machine, each equally likely. Causes in a drain, in one batch of milk or carried by a person are not modelled</td></tr>
+<tr><th scope="row">A daily clean removes it</th><td>10% of the time</td></tr>
+<tr><th scope="row">A weekly deep clean removes it</th><td>70% of the time</td></tr>
+<tr><th scope="row">A lot run on the machine while the cause is there</th><td>Contaminated with chance 0.6</td></tr>
+<tr><th scope="row">Offcuts of a contaminated lot</th><td>Contaminate the lot grated in the same shift with chance 0.5</td></tr>
+<tr><th scope="row">A contact swab of the machine while the cause is there</th><td>Positive with chance 0.5</td></tr>
+<tr><th scope="row">A finished-pack sample of a contaminated lot</th><td>Positive with chance 0.2</td></tr>
+<tr><th scope="row">The laboratory</th><td>Reports about two to five days after the sample</td></tr>
+</tbody></table></div>
+<p><strong>Denominators.</strong> Fifty histories were built. In 29, routine sampling detected the first hidden cause. In the other 21 it never did; these are counted as recalls that never start, and a further cause was then drawn in the same history until one was detected. That gives 50 alarms: 37 began with a machine swab, 13 with a finished pack. The rule's results are therefore conditional on an alarm. The 50 histories were run three times and gave the same causes, truths and lists.</p>
+    </section>
+
+    <section id="appendix-d-results" aria-labelledby="appendix-d-results-title">
+      <h2 id="appendix-d-results-title">D. Results</h2>
+<h3>The rule alone, 50 alarms</h3>
+<div class="table-scroll"><table class="compare">
+<thead><tr>
+<th scope="col">Question</th>
+<th scope="col">Result</th>
+<th scope="col">Limit</th>
+</tr></thead><tbody>
+<tr><th scope="row">Is the first cause detected?</th><td>29 of 50; 21 never. Those 21 contaminated 44 lots, and 1,268,560 packs of them left the dairy</td><td>Detection follows the assumed chances above, on the plant's own sampling plan</td></tr>
+<tr><th scope="row">Swab alarm (37): lots missed</th><td>0 of 256 contaminated lots</td><td>Zero in 37 says only "fewer than about one such recall in twelve". The contamination program spreads by machine contact, which is also the rule's idea</td></tr>
+<tr><th scope="row">Swab alarm: width of the list</th><td>12 to 46 lots, median 24. Median 69% of a list not contaminated (range 31% to 93%)</td><td>One such lot in five ran on the machine while the cause was there; no test tells it from a contaminated one</td></tr>
+<tr><th scope="row">Pack alarm (13): first list</th><td>67 of 82 contaminated lots not on it: 55 held as suspect, 12 left outside the scope</td><td>Nobody takes the follow-up swab in a mock recall</td></tr>
+<tr><th scope="row">Pack alarm: later</th><td>A later routine result listed 61 of the 67, between 0.1 and 96 hours later (median 24). Six never</td><td></td></tr>
+<tr><th scope="row">Time from the e-mail to the list</th><td>Median 0.6 seconds of calculation (0.24 to 1.99)</td><td>One laptop. A person's reading time is not measured</td></tr>
+<tr><th scope="row">Time before the alarm</th><td>Median 4.7 days from the start of the cause (2.4 to 7.7), about 70 hours of it in the laboratory</td><td>The laboratory's days are an assumption</td></tr>
+</tbody></table></div>
+<p><strong>Two very wide lists.</strong> Two pack alarms gave lists of 171 and 275 lots. In both, the positive pack was grated cheese with no offcut sheet, and the plant's equipment data records no maximum keeping time for offcuts. The rule therefore listed as uncertain every lot ever sliced on the two feeding lines before that pack. In the wider case, 272 of the 275 lots were not contaminated, and four contaminated lots were missed: one was held as suspect, and three were left outside the scope because they were sliced after the pack's run on the slicer that fed the grater. This is a defect of my rule, found by the method.</p>
+<p><strong>The auditing agent and the cause agent, on the same 50 alarms.</strong> One model, one run per alarm, 100 runs, all completed.</p>
+<div class="table-scroll"><table class="compare">
+<thead><tr>
+<th scope="col">Question</th>
+<th scope="col">Result</th>
+<th scope="col">Limit</th>
+</tr></thead><tbody>
+<tr><th scope="row">Swab alarms: did the agent find a contaminated lot off the list?</th><td>There was none to find. It named 41 lots off the list; none was contaminated</td><td></td></tr>
+<tr><th scope="row">Pack alarms: did it find the lots the rule missed?</th><td>It named 14 of the 67, all among the 55 already held. It named none of the 12 left outside the scope. It named 65 lots that were not contaminated</td><td>In one alarm a single finding repeats the rule's own list of held lots</td></tr>
+<tr><th scope="row">Did the cause agent name the right machine?</th><td>First hypothesis: 22 of 37 swab alarms, 7 of 13 pack alarms. Where the cause sat on another machine than the alarm's: 0 of 3</td><td>A swab alarm names the machine itself. A hidden cause leaves no record of its own</td></tr>
+<tr><th scope="row">What did the code checks remove?</th><td>17 of 238 findings and 2 of 64 hypotheses</td><td>"Kept" means the cited records hold what the statement quotes. It does not mean the statement is true</td></tr>
+<tr><th scope="row">Time and tokens per alarm, two agents</th><td>Median about four and a half minutes and about 200,000 input tokens</td><td>One shared machine</td></tr>
+</tbody></table></div>
+<p><strong>The planted fault.</strong> Outside the 50 alarms, the demonstration history holds one fault no agent is told about: a daily clean cut short, with two steps not signed. The auditing agent found it in 7 of 7 runs on one model. On a second model it found it in 2 of 2 runs, and both times the code checks dropped the finding because it quoted a time from a reading it had not cited.</p>
+<p><strong>Model cost.</strong> Over 11 measured runs of the agent chain (six or seven agent runs each; ten of the eleven on the same alarm), the median cost was EUR 0.048 at the provider's list price, before tax. This excludes the platform and the machine that runs the twin.</p>
+    </section>
+
+    <section id="appendix-e-the-worked-example-of-section-7" aria-labelledby="appendix-e-the-worked-example-of-section-7-title">
+      <h2 id="appendix-e-the-worked-example-of-section-7-title">E. The worked example of section 7</h2>
+<p>One alarm of the demonstration history: a positive swab on a slicer, with the rule's window running back five and a half days to the last verified deep clean.</p>
+<div class="table-scroll"><table class="compare">
+<thead><tr>
+<th scope="col">Scope</th>
+<th scope="col">How it is drawn</th>
+<th scope="col">Lots</th>
+<th scope="col">Packs</th>
+</tr></thead><tbody>
+<tr><th scope="row">By date</th><td>Every lot started on any line of the plant during the rule's window</td><td>60</td><td>1,462,660</td></tr>
+<tr><th scope="row">By line</th><td>Every lot started on that slicer since its last deep clean</td><td>12</td><td>342,960</td></tr>
+<tr><th scope="row">By the rule</th><td>Affected and uncertain lots on joined records</td><td>24 (20 affected, 4 uncertain)</td><td>417,140</td></tr>
+</tbody></table></div>
+<p>Packs are those of lots finished at the alarm. The scope by line leaves out 12 lots of the grating line (74,180 packs) that the rule cannot clear: four received the slicer's offcuts by record, four were grated afterwards before any verified clean of the grater, and four have no offcut sheet. This alarm has no hidden truth, so which of these lots would have been contaminated is not known. Of the rule's 417,140 packs, 379,280 had left the dairy for its nine customers and 37,860 were still in its cold store, where they were held at once.</p>
+<p>The EUR 2 per pack of the article is an assumption for illustration. A real estimate needs the plant's own value per pack, its costs of return and disposal, and its own way of scoping today. It must not be multiplied by a number of incidents per year without evidence of that number.</p>
+    </section>
+
+    <section id="appendix-f-the-count-of-alert-records" aria-labelledby="appendix-f-the-count-of-alert-records-title">
+      <h2 id="appendix-f-the-count-of-alert-records-title">F. The count of alert records</h2>
+<p>The European Commission publishes the notifications of its rapid alert system for food. I read the public records of the category "milk and milk products" for 2020 to 2025: 673 notifications, of which 666 had a readable detail record.</p>
+<ul>
+<li>In 20 of the 666, a number of persons affected above zero is recorded.</li>
+<li>In 230 of the 666, a follow-up added a country to the distribution list after the first notification. Among the 238 readable records for <em>Listeria monocytogenes</em>, it was 92; in 19 of them a follow-up added a lot.</li>
+<li>These counts are a proxy. A country added to a record does not mean that more product was recalled, and a notification is not the same as a consumer recall.</li>
+</ul>
+    </section>
+
+    <section id="appendix-g-the-thirteen-incidents-of-the-map" aria-labelledby="appendix-g-the-thirteen-incidents-of-the-map-title">
+      <h2 id="appendix-g-the-thirteen-incidents-of-the-map-title">G. The thirteen incidents of the map</h2>
+<p>The map of section 3 shows thirteen food incidents in ten European countries, from 2008 to 2025. Each figure on it was read in the document listed here, and is the count of that authority at the date of its report; later counts may differ. No company is named on the map, and none of this states who was at fault. An incident that touched several countries is drawn once, in the first country named below.</p>
+<div class="table-scroll"><table class="compare">
+<thead><tr>
+<th scope="col">#</th>
+<th scope="col">Incident</th>
+<th scope="col">Sources read</th>
+</tr></thead><tbody>
+<tr><th scope="row">1</th><td>2008, Ireland: pork, dioxins</td><td>Report on the Accounts of the Public Services 2010, Chapter 26: Pigmeat Recall Scheme, https://audit.gov.ie/media/fapf5rr5/2010-annual-report-chapter-26-pigmeat-recall-scheme.pdf</td></tr>
+<tr><th scope="row">2</th><td>2008, Italy: buffalo mozzarella, dioxins</td><td>Mozzarella di bufala, risultati finali dei controlli (joint Ministry of Health / MiPAAF communiqué, mirror), https://www.anmvioggi.it/altre-notizie/51241-mozzarella-di-bufala,-risultati-finali-dei-controlli.html</td></tr>
+<tr><th scope="row">3</th><td>2009, Austria, Germany, Czechia: acid-curd cheese, Listeria</td><td>Two clones of Listeria monocytogenes in Quargel cheese, Austria, Germany and Czech Republic (Eurosurveillance 15(16):19543), https://www.eurosurveillance.org/content/10.2807/ese.15.16.19543-en</td></tr>
+<tr><th scope="row">4</th><td>2011, Germany: sprouted seeds, E. coli</td><td>EHEC O104:H4 Outbreak Germany 2011: Final presentation and evaluation of epidemiological findings, https://edoc.rki.de/handle/176904/163</td></tr>
+<tr><th scope="row">5</th><td>2014, Denmark: deli meat, Listeria</td><td>Udbrud af listeria i Danmark i 2013-14, https://www.ssi.dk/sygdomme-beredskab-og-forskning/sygdomsudbrud/arkiv/listeriaudbrud; Whole-genome Sequencing Used to Investigate a Nationwide Outbreak of Listeriosis Caused by Ready-to-eat Delicatessen Meat, Denmark, 2014 (Kvistholm Jensen et al., Clin Infect Dis 63(1):64-70), https://doi.org/10.1093/cid/ciw192 (abstract read at https://orbit.dtu.dk/en/publications/whole-genome-sequencing-used-to-investigate-a-nationwide-outbreak); TIDSLINJE Sådan har listeria-udbruddet udviklet sig, https://www.dr.dk/nyheder/indland/tidslinje-saadan-har-listeria-udbruddet-udviklet-sig</td></tr>
+<tr><th scope="row">6</th><td>2017, France: infant formula, Salmonella</td><td>Assemblee nationale Rapport n. 1179 (Tome I): commission d'enquete chargee de tirer les enseignements de l'affaire Lactalis, https://www.assemblee-nationale.fr/dyn/opendata/RAPPANR5L15B1179-tI.html; ECDC-EFSA Joint Rapid Outbreak Assessment: Multi-country outbreak of Salmonella Agona infections linked to infant formula, https://www.ecdc.europa.eu/sites/default/files/documents/RRA-Salmonella%20Agona-France-Greece-Spain-01-2018.pdf</td></tr>
+<tr><th scope="row">7</th><td>2017, Netherlands, Belgium: eggs, an insecticide</td><td>Illegal use of Fipronil (FASFC/AFSCA incident archive), https://www.fasfc.be/foodfood-safety-incidentsarchive-food-safety-incidents/illegal-use-fipronil</td></tr>
+<tr><th scope="row">8</th><td>2018, Hungary: frozen vegetables, Listeria</td><td>EFSA: Listeria - frozen vegetables likely source of outbreak (press release 180703), https://www.efsa.europa.eu/en/press/news/180703</td></tr>
+<tr><th scope="row">9</th><td>2019, United Kingdom: hospital sandwiches, Listeria</td><td>Listeria cases being investigated (sandwiches and salads in hospitals), https://www.gov.uk/government/news/listeria-cases-being-investigated</td></tr>
+<tr><th scope="row">10</th><td>2022, Belgium: chocolate, Salmonella</td><td>Update: Multi-country Salmonella outbreak linked to chocolate products, https://www.efsa.europa.eu/en/news/update-multi-country-salmonella-outbreak-linked-chocolate-products; Disease Outbreak News: Multi-country outbreak of Salmonella Typhimurium linked to chocolate products - Europe and the United States of America (DON369), https://www.who.int/emergencies/disease-outbreak-news/item/2022-DON369</td></tr>
+<tr><th scope="row">11</th><td>2022, France: frozen pizzas, E. coli</td><td>Investigation de cas groupés de syndrome hémolytique et urémique (SHU) et d'infections à STEC (point au 25 avril 2022), https://www.santepubliquefrance.fr/les-actualites/investigation-de-cas-groupes-de-syndrome-hemolytique-et-uremique-shu-et-1</td></tr>
+<tr><th scope="row">12</th><td>2024, United Kingdom: sandwiches, E. coli</td><td>UKHSA publishes report into UK's largest STEC outbreak, https://www.gov.uk/government/news/ukhsa-publishes-report-into-uks-largest-stec-outbreak</td></tr>
+<tr><th scope="row">13</th><td>2025, France: soft cheese, Listeria</td><td>Santé publique France, 13 August 2025, and the joint press release of 12 August 2025 (references 2 and 3 of the article)</td></tr>
+</tbody></table></div>
+    </section>
+
+    <section id="appendix-h-the-target-architecture" aria-labelledby="appendix-h-the-target-architecture-title">
+      <h2 id="appendix-h-the-target-architecture-title">H. The target architecture</h2>
+<p>One row per part of the two drawings of section 6.</p>
+<div class="table-scroll"><table class="compare">
+<thead><tr>
+<th scope="col">Part</th>
+<th scope="col">In the target</th>
+<th scope="col">The trap I noted</th>
+</tr></thead><tbody>
+<tr><th scope="row">The way in</th><td>Mirroring for databases (SAP through SAP Datasphere); Data Factory copy jobs and pipelines; Azure Content Understanding for scanned sheets; Azure IoT Operations, IoT Hub or Event Hubs into Eventstream</td><td>A mirror keeps only a short history: capture its changes yourself. Reading a handwritten sheet is not something I verified: a person confirms what the tool proposes</td></tr>
+<tr><th scope="row">The traceability base</th><td>OneLake: a history keeper of rows that are only added; EPCIS 2.0 events; time-keyed tables for cleaning, monitoring, maintenance and laboratory results; a graph for the genealogy of lots</td><td>The platform can read a table as it was earlier, but only as far back as old versions are kept. "As known at a time" must be your own filter on the rows</td></tr>
+<tr><th scope="row">The trace engine</th><td>The rule as a service on Azure Container Apps, the only part that sets which lots are on the list, with a server of named reading tools (Model Context Protocol)</td><td>The endpoint that reads the tables can lag behind them: refresh it before the rule runs</td></tr>
+<tr><th scope="row">The start</th><td>A Fabric Activator rule on each laboratory result, then Power Automate</td><td>The rule does not wait for the action to finish: starting the same case twice must do no harm</td></tr>
+<tr><th scope="row">The supervisor</th><td>A Microsoft Agent Framework workflow on Azure Container Apps; its gates are code</td><td>The state is saved only with a checkpoint store. After a restart a step may run again: every action must be safe to repeat</td></tr>
+<tr><th scope="row">The agents</th><td>Six agents on Foundry Agent Service, each with its own identity and its own list of reading tools</td><td>An empty list of allowed tools means every tool of the server. A laboratory mail is text from outside: treat what it says as data, never as an instruction</td></tr>
+<tr><th scope="row">The person</th><td>The quality manager signs in with Microsoft Entra ID and signs each version of the scope in Microsoft Teams; the twin's page is the second door</td><td>It is not certain that a card in a chat can ask for a fresh sign-in before a signature of this weight. If it cannot, the signature stays on the page</td></tr>
+<tr><th scope="row">After a signature</th><td>Dynamics 365 Customer Service: a recall case and a child case per customer. Azure API Management towards the partners' agents. Immutable Blob storage for each signed version</td><td>A child case cannot have child cases of its own. The gateway's agent interfaces are not in every pricing tier</td></tr>
+<tr><th scope="row">Across all of it</th><td>Microsoft Entra ID and Entra Agent ID; Microsoft Purview; Azure Key Vault; prompt shields on the laboratory e-mail; Application Insights; Foundry tracing and evaluations</td><td>The check of each statement against the readings it cites is not a product feature here: it is your own code</td></tr>
+</tbody></table></div>
+<p>Where I read each capability, in Microsoft's documentation, on 30 November 2026:</p>
+<ul>
+<li>Mirroring, and its change data feed: https://learn.microsoft.com/fabric/mirroring/overview and https://learn.microsoft.com/fabric/mirroring/extended-capabilities-delta-change-data-feed</li>
+<li>Copy job, and the guide to choose a way in: https://learn.microsoft.com/fabric/data-factory/what-is-copy-job and https://learn.microsoft.com/fabric/data-factory/decision-guide-data-movement</li>
+<li>Eventstream and Eventhouse: https://learn.microsoft.com/fabric/real-time-intelligence/event-streams/overview and https://learn.microsoft.com/fabric/real-time-intelligence/eventhouse</li>
+<li>Fabric Activator: https://learn.microsoft.com/fabric/real-time-intelligence/data-activator/activator-introduction</li>
+<li>Scanned sheets: https://learn.microsoft.com/azure/ai-services/content-understanding/overview</li>
+<li>Reading a table as it was earlier: https://learn.microsoft.com/fabric/data-engineering/delta-lake-time-travel</li>
+<li>The endpoint that reads the tables: https://learn.microsoft.com/fabric/data-engineering/sql-analytics-endpoint-metadata-sync</li>
+<li>Microsoft Agent Framework, its checkpoints and its way to wait for a person: https://learn.microsoft.com/agent-framework/overview/ , https://learn.microsoft.com/agent-framework/workflows/checkpoints and https://learn.microsoft.com/agent-framework/workflows/human-in-the-loop</li>
+<li>Foundry Agent Service, an agent's identity and its tools: https://learn.microsoft.com/azure/foundry/agents/overview , https://learn.microsoft.com/azure/foundry/agents/concepts/agent-identity and https://learn.microsoft.com/azure/foundry/agents/how-to/tools/model-context-protocol</li>
+<li>Cards in Microsoft Teams: https://learn.microsoft.com/microsoftteams/platform/task-modules-and-cards/cards/universal-actions-for-adaptive-cards/overview</li>
+<li>Parent and child cases: https://learn.microsoft.com/dynamics365/customer-service/use/customer-service-hub-user-guide-create-and-manage-parent-and-child-cases</li>
+<li>The partner gateway: https://learn.microsoft.com/azure/api-management/agent-to-agent-api</li>
+<li>Storage that cannot be changed: https://learn.microsoft.com/azure/storage/blobs/immutable-storage-overview</li>
+<li>Traces and tests of agents: https://learn.microsoft.com/azure/foundry/concepts/observability</li>
+</ul>
+<p>The two drawings mark what this documentation called a preview on that day. Check each capability at the time you build.</p>
+    </section>
+
+    <section id="appendix-i-two-contracts-an-architect-can-reuse" aria-labelledby="appendix-i-two-contracts-an-architect-can-reuse-title">
+      <h2 id="appendix-i-two-contracts-an-architect-can-reuse-title">I. Two contracts an architect can reuse</h2>
+<p>Both are domain-neutral. The examples are invented for illustration.</p>
+<p><strong>A procedure step, written as data.</strong> Code reads the step; no model decides the order.</p>
+<div class="table-scroll"><table class="compare">
+<thead><tr>
+<th scope="col">Field</th>
+<th scope="col">Example</th>
+</tr></thead><tbody>
+<tr><th scope="row">Step</th><td><code>approve-list</code></td></tr>
+<tr><th scope="row">Comes after</th><td><code>draft-ready</code>, <code>review-done</code></td></tr>
+<tr><th scope="row">Who acts</th><td>A named role: quality manager</td></tr>
+<tr><th scope="row">What is approved</th><td>The exact list, identified by a hash of its content</td></tr>
+<tr><th scope="row">Stays valid while</th><td>The list is unchanged; any change asks for a new signature</td></tr>
+<tr><th scope="row">Source</th><td>The controlled document and section the step comes from</td></tr>
+</tbody></table></div>
+<p><strong>The check on an agent's statement.</strong> Code keeps a statement only if all of these hold; otherwise it drops it, counts it, and shows the count to the person.</p>
+<ol>
+<li>The statement names the readings it rests on, and each is a reading the agent made in this run.</li>
+<li>Every identifier, time, date and number in the statement appears in a reading it cites.</li>
+<li>A record of one kind is cited from a reading of that kind, not from a text that only mentions it.</li>
+</ol>
+<p>"Kept" then means that the quotes hold. It does not mean the statement is true: a person judges that.</p>
+    </section>
+
+    <section id="appendix-j-limits" aria-labelledby="appendix-j-limits-title">
+      <h2 id="appendix-j-limits-title">J. Limits</h2>
+<ul>
+<li>One plant, synthetic data, and a contamination program built on the same idea as the rule.</li>
+<li>No comparison with a working dairy: nothing here measures time or product saved against today's practice.</li>
+<li>One agent run per alarm on one model; whether a second run says the same is not measured.</li>
+<li>The drafts of notices were read by me, not by a food-safety professional or a lawyer.</li>
+<li>No dairy professional has yet reviewed the model of the plant.</li>
+</ul>
+    </section>
+
+    <footer class="article-next">
+      <nav class="continue" aria-label="Continue">
+        <a class="continue-next" href="../"><span class="continue-title">Back to the article <span aria-hidden="true">→</span></span><span class="continue-block">03 · Context</span></a>
+        <a class="continue-back" href="https://ozgurkarahan.com/#context"><span aria-hidden="true">←</span> Back to 03 Context</a>
+      </nav>
+    </footer>
+    </article>
+
+    <section class="contact-field" id="contact" aria-labelledby="contact-title">
+      <div class="contact shell">
+        <div>
+          <h2 id="contact-title">Follow the work, or invite me to speak about it.</h2>
+          <p>New samples and notes go out on LinkedIn. To invite me to a talk or a panel on the five building blocks, message me there.</p>
+        </div>
+        <div class="contact-actions">
+          <a class="button button-light" href="https://www.linkedin.com/in/karahanozgur/" rel="me">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="https://github.com/ozgurkarahan" rel="me">Explore GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <footer class="site-footer shell">
+        <p>Personal work and community samples, not Microsoft products. Employment at Microsoft does not imply official endorsement. Each project's documentation describes its scope and limitations. <a href="https://ozgurkarahan.com/privacy/">Privacy</a></p>
+        <span>© 2026 Ozgur Karahan</span>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>

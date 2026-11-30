@@ -17,6 +17,7 @@ It also holds a small Azure backend for owner-only site analytics. There is no a
 README.md                    — GitHub profile page
 index.html                   — Site homepage
 identity-propagation/        — Identity propagation write-up page
+dairy-digital-twin/          — Dairy Digital Twin article and its technical appendix (built from the research repository by its build_page.py)
 work/oz-radio/               — Oz Radio work page
 agentic-platform/            — "The Agentic Platform" presentation
   index.html                 —   Presentation shell
