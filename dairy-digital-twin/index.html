@@ -89,6 +89,7 @@
       .screen.tall figcaption { color: var(--muted); font-size: 0.9rem; }
     }
     .screen figcaption { max-width: var(--measure); }
+    .film video { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--ink); }
     .film-slot { display: grid; justify-items: start; gap: 0.35rem; padding: 2rem 1.5rem; border: 1px dashed var(--brand-mid); border-radius: 12px; background: var(--brand-soft); }
     .film-slot span { color: var(--muted); font-size: 0.9rem; max-width: 46ch; }
     .film-mark { color: var(--brand) !important; font-size: 1.4rem !important; }
@@ -226,6 +227,7 @@
 <figcaption>One lot of sliced cheese in my model dairy. Synthetic records; the distances are the model's routes. <button type="button" class="journey-replay" data-replay hidden>Play again</button></figcaption>
 </figure>
 <p>That lot is 32,760 packs. Its milk came from 12 farms in one September night, by 7 tanker rounds. It became cheese in three vats, ripened for six weeks, and left on 30 pallets in four trucks, for four kinds of customer. On the model's routes that is nine steps and about 870 km before the customers' doors, the importer's leg not counted.</p>
+<figure class="film"><video controls preload="none" playsinline width="1920" height="1080" poster="../docs/assets/dairy-digital-twin/voyage-poster.jpg" aria-label="Film: the voyage of one lot of cheese through the twin, from the farms to the customers"><source src="../docs/assets/dairy-digital-twin/voyage-wide.mp4" type="video/mp4"></video><figcaption>The voyage of one lot, filmed in the twin. Synthetic records on a real map: <a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://openmaptiles.org">OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</figcaption></figure>
 <p>Now turn the pack over. The lot code fits under your thumb. It does not say which farms filled the tanker, which machine cut the block, or where the trimmings went.</p>
 <p>So here is the question that started this project. Suppose something is wrong with that cheese. How do we find where the problem came from: a farm, the tanker, a machine in the dairy? And which other packs went the same way?</p>
 <p>If the dairy cannot retrace the journey, it has only one safe answer left: recall everything it made in the same period. That costs a lot. So the twin joins the plant's records, a fixed rule proposes the list of lots, AI agents read the evidence, and a person signs. But first, a real case.</p>
