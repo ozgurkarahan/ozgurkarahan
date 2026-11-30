@@ -76,6 +76,10 @@ strategists, the cards and source links for builders. Each card keeps its scope 
     .opening-title em { font-style: normal; color: var(--brand); }
     .opening-lede { margin-top: 1.4rem; color: var(--ink); font-size: 1.15rem; }
     .opening-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 1.75rem; }
+    .announce { margin-top: 0.9rem; padding: 0.15rem 0.9rem; border: 1px solid var(--line); border-radius: 10px; background: var(--brand-soft); font-size: 0.92rem; }
+    .announce a { display: block; padding-block: 0.55rem; color: var(--ink); font-weight: 600; line-height: 1.45; text-decoration: none; }
+    .announce a:hover { text-decoration: underline; }
+    .announce-tag { display: inline-block; margin-right: 0.6rem; padding: 0.1rem 0.55rem; border: 1px solid var(--brand); border-radius: 999px; background: var(--surface); color: var(--brand); font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
 
     /* The architecture: three layers a request goes down (voice, distribution, context) to the systems of record,
        crossed by two verticals: identity (the user's own access, end to end) and governance (present at every layer).
@@ -409,6 +413,10 @@ strategists, the cards and source links for builders. Each card keeps its scope 
     </nav>
   </header>
 
+  <div class="shell">
+    <p class="announce"><a href="https://ozgurkarahan.com/dairy-digital-twin/"><span class="announce-tag">New article</span>Trace a dairy alarm to its lots, pallets and customers <span aria-hidden="true">→</span></a></p>
+  </div>
+
   <main id="main">
     <section class="opening shell" id="opening" aria-labelledby="opening-title">
       <div>
@@ -417,7 +425,6 @@ strategists, the cards and source links for builders. Each card keeps its scope 
         <p class="opening-lede">I'm Ozgur, an AI solution engineer. I build and test the five things that surround the model, in the open: each block below has a sample you can open.</p>
         <div class="opening-actions">
           <a class="button" href="https://ozgurkarahan.com/work/oz-radio/" data-flagship="oz-radio">See an agent answer a question <span aria-hidden="true">→</span></a>
-          <a class="button button-quiet" href="https://ozgurkarahan.com/dairy-digital-twin/">New article: trace a dairy alarm <span aria-hidden="true">→</span></a>
           <a class="button button-quiet" href="#contact">Connect <span aria-hidden="true">↓</span></a>
         </div>
       </div>
